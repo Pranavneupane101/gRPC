@@ -1,0 +1,15 @@
+syntax="proto3";
+option java_multiple_files=true;
+option java_package="com.scylla.bidirectional";
+option java_outer_classname="ClientStream";
+
+message RequestFromClient{
+  string Name=1;
+
+}
+message ResponseFromServer{
+  map<string,bool> statusMap=2;
+}
+service BidirectionalService{
+  rpc checkDuplication(stream RequestFromClient) returns(stream ResponseFromServer);
+}
